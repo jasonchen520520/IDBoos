@@ -1,0 +1,11 @@
+{
+  "id": "hud-lyric-cl",
+  "name": "HUD 歌词·CarLife",
+  "version": "0.1.0",
+  "cat": "界面增强",
+  "port": 8202,
+  "ready": true,
+  "desc": "百度 CarLife 连接时把歌词画到 AR-HUD，两行显示。",
+  "note": "未实车验证；先跑 --discover 确认歌词字段",
+  "verified": false
+}

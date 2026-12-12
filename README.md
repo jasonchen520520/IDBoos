@@ -1,53 +1,66 @@
-# IDBOSS — 大众 ID. 车机插件（公开区）
+# IDBOSS 插件合集（公开区）
 
-本仓库只放**实车验收通过**的内容。没上过车的一律不进来。
+大众 ID. 系列车机（ICAS3，2978 / 2995 / 3001 固件）的插件整理与自研插件代码。
 
-> **刷机有风险，出问题自负。** 详见 [DISCLAIMER.md](DISCLAIMER.md)。
+> **刷机有风险，出问题自负。** 改的是原厂车机，装坏了可能变砖、可能被拒保。详见 [DISCLAIMER.md](DISCLAIMER.md)。
+> 本仓库仅供个人学习交流，禁止商业用途。
 
-## 当前状态（2026-12-12）
+---
 
-自研内容验收状态：**底座（U 盘安装 + SSH 登入）已实车跑通 1 项**；HUD / 360 / 歌词 / 红绿灯 / CarLife 清晰度等插件，通过验收 0 项。
+## 状态怎么标
 
-所以这个公开区现在有：
+每个插件目录里的说明第一段就是这个，三种：
 
-- 本说明
-- [免责声明](DISCLAIMER.md)
-- 一份已实车跑通的上车流程（见下）
-- `docs/插件清单.md` —— 第三方插件索引（每个都由原作者实车验证过，我们只整理、署名、外链，不重分发安装包）
-- `docs/` 下两篇第三方插件源码拆解（属于分析文档，不是功能承诺）
+| 标记 | 含义 |
+|---|---|
+| ✅ **已实车验证通过** | 在我们自己的车上真跑通了，有验收记录 |
+| ⚠️ **已装上车，功能未逐项验证** | 装进车机了、界面能看到，但功能没一项一项验 |
+| ❌ **未实车验证** | 只有设计思路和代码，没在车上跑过 |
 
-## 已实车跑通的（可以公开）
+**别看错：❌ 那些不是成品，是草稿。**
 
-- **[实跑记录：U 盘 + 键盘 + 转接头 + 笔记本 → SSH 通](docs/实跑记录-U盘键盘笔记本SSH.md)**
-  在一汽-大众 ID.4 CROZZ（3001 固件）上真跑通的一条链路：转接头 + 有线键盘进 root 控制台 → U 盘一键安装 → 装自己的公钥 → 重启 → 笔记本连车机热点 → SSH 登入 → `idboss list` 有输出。
-  文档里每一步都写了验收点，末尾有 10 条我们实际踩到的坑（黑屏不是死机、U 盘挂在 `/tmp/swdlusb` 不在 `/media`、不同网段怎么都连不上等）。
+---
 
-- **第三方插件索引** [docs/插件清单.md](docs/插件清单.md)：每个都由原作者在实车验证过，我们只整理、署名、外链，不重分发安装包。
+## 插件总表
 
-> 上面这套流程对应的底座安装包，其余组件还在验收中，暂不在公开区分发。
+| 插件 | 我们的状态 | 来源 | 干什么 |
+|---|---|---|---|
+| [blackbox](plugins/blackbox/README.md) | ❌ 未验证 | 自研 | 每 5 分钟把车机状态写日志，查"过一夜入口没了" |
+| [recon](plugins/recon/README.md) | ❌ 未验证 | 自研 | 一次抓全车机环境（固件/进程/端口/屏幕） |
+| [hud-frame](plugins/hud-frame/README.md) | ❌ 未验证 | 自研 | HUD 帧读写最小测试 |
+| [hud3](plugins/hud3/README.md) | ❌ 未验证 | 自研 | HUD 三件套：歌词 / 红绿灯 / 盲区窗 |
+| [hud360](plugins/hud360/README.md) | ❌ 未验证 | 自研 | 只读探测 360 的车速门限卡在哪一层 |
+| [hud-lyric](plugins/hud-lyric/README.md) | ❌ 未验证 | 自研 | 手机取歌词 → HUD 两行显示（手机端 AutoJs） |
+| [hud-lyric-bt](plugins/hud-lyric-bt/README.md) | ❌ 未验证 | 自研 | 蓝牙放歌来源的歌词上 HUD |
+| [hud-lyric-cp](plugins/hud-lyric-cp/README.md) | ❌ 未验证 | 自研 | CarPlay 来源的歌词上 HUD |
+| [hud-lyric-cl](plugins/hud-lyric-cl/README.md) | ❌ 未验证 | 自研 | CarLife 来源的歌词上 HUD |
+| [carlife-res](plugins/carlife-res/README.md) | ❌ 未验证 | 自研 | 探测/修改 CarLife 投屏分辨率（带回滚） |
+| [bench-console](plugins/bench-console/README.md) | ❌ 未装 | 第三方 Kingman | 应用网格里加终端入口 |
+| [auto-day-night](plugins/auto-day-night/README.md) | ⚠️ 已装上车 | 第三方 官方 | 跟随日夜信号切主题 |
+| [smartlight-agl](plugins/smartlight-agl/README.md) | ⚠️ 已装上车 | 第三方 官方 | 导航转弯 ID.Light 灯带联动 |
+| [carplay-fullscreen](plugins/carplay-fullscreen/README.md) | ⚠️ 已装上车 | 我们基于元宝逻辑改 | CarPlay 连接后隐藏侧栏铺满屏 |
+| [carlife-fullscreen](plugins/carlife-fullscreen/README.md) | ❌ 未验证 | 第三方 元宝 | CarLife 投屏铺满屏 |
+| [carlife-fullscreen-opt](plugins/carlife-fullscreen-opt/README.md) | ❌ 未验证 | 自研优化 | 全屏方案的改进版 |
+| [carlife-autoconnect](plugins/carlife-autoconnect/README.md) | ❌ 未验证 | 第三方 jackyyc | 手机发起无线 CarLife 后自动连 |
+| [steering-key-enhance](plugins/steering-key-enhance/README.md) | ❌ 未验证 | 第三方 svw-skoda | 方向盘语音键接听挂断、OK 键控 CarLife |
+| [ok-trip-reset](plugins/ok-trip-reset/README.md) | ❌ 未验证 | 第三方 jackyyc | 长按 OK 清零"自启动起"里程 |
+| [favw-tencent-mycar-fix](plugins/favw-tencent-mycar-fix/README.md) | ❌ 未验证 | 第三方 AlieZ777 | 修微信发地点后车机不弹窗 |
+| [gaode-location-fix](plugins/gaode-location-fix/README.md) | ❌ 未验证 | 自研 | 高德定位漂移修正（思路版） |
 
-## 收录规则（四条，不破例）
+第三方插件的安装包**不在本仓库**，去原作者 [AGL-Apps-Public Releases](https://github.com/vw-id-headunit-lab/AGL-Apps-Public/releases) 下载。这里只有说明与索引。
 
-1. **必须实车跑通**，有验收记录：车型 + 固件 + 步骤 + 结果 + 回滚方式。
-2. **每项写清五件事**：要准备什么、怎么装、怎么验、失败什么现象、怎么退回去。
-3. **风险写明白**：改了什么原厂文件、可能坏什么、怎么恢复，见免责声明。
-4. **没验完的不公开**：开发中的内容在私有开发仓，验收通过后才逐项迁到这里，并且迁进来时连历史一起重建，不留未验证的旧代码。
+---
 
-## 待验收清单（验过就逐项搬进来）
+## 唯一在车上真跑通的流程
 
-| 功能 | 现状 | 卡在哪 |
-|---|---|---|
-| CarLife 投屏清晰度 | 探测 / 修改 / 回滚脚本已备 | 未上车，档位未知 |
-| HUD 歌词（蓝牙 / CarPlay / CarLife 三来源） | 概念版 | 未上车 |
-| 360 画面投 HUD（不限车速） | 研究阶段 | 高速门限绕不过，未实现 |
-| 红绿灯读秒上 HUD | 概念版 | 数据源未确认 |
-| CarPlay / CarLife 全屏 | 逻辑已复核 | 未实车复验 |
+**[实跑记录：U 盘 + 键盘 + 转接头 + 笔记本 → SSH 通](docs/实跑记录-U盘键盘笔记本SSH.md)**
 
-## 第三方插件
+ID.4 CROZZ / 3001 固件，实际走了一遍：`Ctrl+Alt+F1` 进 root 控制台 → `sh /tmp/swdlusb/install` → `addkey.sh` → 重启 → 笔记本连车机热点 → SSH 登入 → `idboss list`。文档里每步带验收点，末尾 10 条坑都是真踩的。
 
-见 [docs/插件清单.md](docs/插件清单.md)。安装包在原作者仓库，本仓库只做索引。
+> 插件框架本体（`install`、`idboss.sh`、商店、文件管理等）不在这个公开区，只在私有开发仓。这里给的是流程，不是安装包。
 
-## 安装前先读
+---
 
-- [DISCLAIMER.md](DISCLAIMER.md) —— 风险与责任
-- [LICENSE-NOTICE.md](LICENSE-NOTICE.md) —— 许可与署名
+## 效果图说明
+
+HUD 相关的预览图（`plugins/hud3/hud3_preview.png`、`plugins/hud-lyric/preview-*.png`）都是**在电脑上按 1120×780 渲染的布局示意图，不是实车拍摄**。上车后的亮度、对比、透视完全不同，只能用来判断布局，不能当效果承诺。

@@ -1,0 +1,11 @@
+{
+  "id": "hud-lyric-cp",
+  "name": "HUD 歌词·CarPlay",
+  "version": "0.1.0",
+  "cat": "界面增强",
+  "port": 8200,
+  "ready": true,
+  "desc": "CarPlay 播放时把车机里的歌词画到 AR-HUD，两行（当前句亮、上一句淡）。",
+  "note": "未实车验证；先跑 --discover 确认歌词字段",
+  "verified": false
+}

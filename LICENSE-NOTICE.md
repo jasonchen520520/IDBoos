@@ -20,7 +20,7 @@ plugins/blackbox/
 
 ## 第三方插件
 
-`docs/插件清单.md` 列出的第三方插件（SmartLight、日夜自动模式、N-SPORT、CarLife 全屏、CarLife 自动连接、方向盘按键增强、OK 触摸重置里程、腾讯我的车弹窗修复、控制台）：
+`docs/插件清单.md` 列出的第三方插件（SmartLight、日夜自动模式、CarLife 全屏、CarLife 自动连接、方向盘按键增强、OK 触摸重置里程、腾讯我的车弹窗修复、控制台）：
 
 - 版权归**各自作者**所有（兔、元宝、svw-skoda、jackyyc、AlieZ777、Kingman 及 vw-id-headunit-lab）；
 - 本仓库**不重新分发**其安装包，只做索引与外链；
